@@ -3,9 +3,9 @@
 
 import Foundation
 
-struct RRNParser {
+public struct RRNParser {
     
-    enum Error: Swift.Error {
+    public enum Error: Swift.Error {
         case invalidFormat
         case invalidLength
         case invalidYear
@@ -14,7 +14,7 @@ struct RRNParser {
         case invalidLastDigit
     }
     
-    enum Gender {
+    public enum Gender {
         case male
         case female
     }
@@ -36,7 +36,7 @@ struct RRNParser {
     }
     
     /// YYMMDD 형식 앞 6자리를 받아서 (year, month, day) 반환
-    static func parse(first: String, lastDigit: String) throws -> BirthInfo {
+    static public func parse(first: String, lastDigit: String) throws -> BirthInfo {
         
         guard first.count == 6 else {
             throw Error.invalidLength
